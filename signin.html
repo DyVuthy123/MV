@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In</title>
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background: url('https://i.pinimg.com/1200x/19/8b/2f/198b2f01e73b905772279616eccc7c65.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+.signin-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.85);
+    padding: 40px;
+    border-radius: 5px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+.signin-container h1 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    color: #e50914;
+}
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.signin-button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 10px;
+}
+.signin-button:hover {
+    background-color: #b20710;
+}
+.simple-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-top: 10px;
+}
+.simple-row label { display: flex; align-items: center; }
+#message { margin-top: 10px; font-size: 14px; }
+.footer-text { margin-top: 20px; font-size: 14px; color: #ccc; text-align: left; }
+.footer-text a { color: #e50914; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="signin-container">
+    <h1>Sign In</h1>
+    <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit" class="signin-button">Sign In</button>
+        <div class="simple-row">
+            <label><input type="checkbox" id="remember"> Remember me</label>
+            <span style="color:#bbb;">Need help?</span>
+        </div>
+    </form>
+    <div id="message"></div>
+    <div class="footer-text">
+        <p>Login with Facebook or Gmail</p>
+        <p>New here? <a href="#">Sign up now</a></p>
+    </div>
+</div>
+
+<script>
+// Users list
+let USERS = JSON.parse(localStorage.getItem("users")) || [
+  { email: "admin@gmail.com", password: "123456" }
+];
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const pass = document.getElementById("password").value.trim();
+    const msg = document.getElementById("message");
+
+    let user = USERS.find(u => u.email === email);
+
+    if(!user){
+        USERS.push({ email: email, password: pass });
+        localStorage.setItem("users", JSON.stringify(USERS));
+        msg.style.color = "lightgreen";
+        msg.textContent = "Account Created! Logging in...";
+    }
+
+    user = USERS.find(u => u.email === email && u.password === pass);
+
+    if(user){
+        localStorage.setItem("isLogin", "true");
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("loggedIn", "true");
+        msg.style.color = "lightgreen";
+        msg.textContent = "Login Successful! Redirecting...";
+
+        setTimeout(() => { window.location.href = "index.html"; }, 1000);
+    } 
+    else {
+        msg.style.color = "yellow";
+        msg.textContent = "Incorrect password!";
+    }
+});
+</script>
+</body>
+</html>

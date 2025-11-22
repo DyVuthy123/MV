@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Movies</title>
+  
+  <!-- Bootstrap & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
-
 
   <style>
     body {
@@ -17,30 +18,64 @@
         overflow-x: hidden;
     }
 
-    /* Navbar */
-    .navbar {
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(168, 18, 18, 0.1);
+    /* =================== Navbar =================== */
+    .custom-navbar {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        padding: 10px 20px;
     }
 
-    .navbar-brand {
-        color: #000000 !important;
+    .logo {
+        font-size: 1.6rem;
         font-weight: 700;
-        font-size: 1.7rem;
-        letter-spacing: 1px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .logo .bx {
+        font-size: 26px;
+        color: red;
     }
 
     .nav-link {
-        color: #000000 !important;
-        transition: 0.3s;
+        font-weight: 600;
+        color: #eaeaea !important;
+        padding: 10px 16px !important;
+        position: relative;
+        transition: 0.4s;
+    }
+
+    .nav-link::after {
+        content: '';
+        width: 0;
+        height: 2px;
+        background: red;
+        position: absolute;
+        left: 0;
+        bottom: 2px;
+        transition: 0.4s;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active-link::after {
+        width: 100%;
     }
 
     .nav-link:hover {
-        color: #ff0000 !important;
+        color: #ff3b3b !important;
     }
 
-    /* Trailer */
+    .navbar-toggler {
+        border: none;
+    }
+    .navbar-toggler-icon {
+        filter: brightness(0) invert(1);
+    }
+
+    /* =================== Trailer =================== */
     .anime-trailer {
         overflow: hidden;
         box-shadow: 0 0 25px rgba(255, 252, 252, 0.15);
@@ -54,12 +89,9 @@
     .anime-trailer iframe {
         width: 100%;
         height: 100%;
-       
     }
 
- 
-
-    /* Info Card */
+    /* =================== Info Card =================== */
     .anime-info, .b {
         background: rgba(28, 28, 28, 0.9);
         border-radius: 20px;
@@ -71,21 +103,17 @@
         width: 97%;
     }
 
-
     .anime-info h2 {
         color: #ffffff;
         font-weight: 700;
         margin-bottom: 20px;
-    }
-
-    .anime-info p i {
-        color: #ffffff;
+        text-shadow: 0 0 12px rgba(255, 0, 0, 0.7);
     }
 
     .anime-info img {
         width: 100%;
         border-radius: 15px;
-        box-shadow: none;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.6);
     }
 
     /* Buttons */
@@ -137,18 +165,26 @@
     .episode-btn {
         padding: 12px 20px;
         border-radius: 12px;
-        background: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+        background: linear-gradient(145deg, #d60d0d, #b21515);
         border: 1px solid rgba(255,255,255,0.1);
         color: #fff;
         font-weight: 600;
-        transition: all 0.4s;
+        transition: transform .3s, box-shadow .3s, background .3s;
     }
 
-    .episode-btn:hover {
-        background: linear-gradient(145deg, #fafafa, #835d5c);
-        color: #000;
-        box-shadow: 0 0 20px #010100, 0 5px 15px rgba(0,0,0,0.5);
-        transform: translateY(-3px);
+   /* Hover effect for active episode button */
+  .episode-btn.active-ep:hover {
+    background: linear-gradient(145deg, #ff3b3b, #ff6666); /* gradient red */
+    color: #fff; /* ensure text remains white */
+    box-shadow: 0 0 20px #ff3b3b; /* soft red glow */
+    transform: scale(1.08); /* slight enlarge on hover */
+    transition: all 0.3s ease;
+  }
+
+
+    .episode-btn.active-ep {
+        background: gray;
+        color: #fff !important;
     }
 
     /* Trailer + EP side */
@@ -169,7 +205,6 @@
         min-width: 260px;
     }
 
-    /* Info side-by-side */
     .anime-info.d-flex {
         flex-wrap: wrap;
         align-items: start;
@@ -184,96 +219,37 @@
     .info-img {
         min-width: 180px;
         max-width: 250px;
-        
     }
-
-.logo{
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: black;
-    display: flex;
-    align-items: center;
-    column-gap: 0.5rem;
-
-}
-.logo .bx{
-    font-size: 24px;
-    color: red;
-}
 
     /* Responsive */
-    /* Desktop (default) */
-.video-left {
-    width: 65%;
-    min-width: 300px;
-}
-
-.ep-right {
-    width: 30%;
-    min-width: 260px;
-}
-
-.anime-info.d-flex {
-    flex-wrap: wrap;
-    align-items: start;
-    gap: 30px;
-}
-
-/* Tablet (768px - 1024px) */
-@media (max-width: 1024px) {
-    .video-left,
-    .ep-right {
-        width: 100%;
+    @media (max-width: 1024px) {
+        .video-left, .ep-right { width: 100%; }
+        .anime-trailer { height: 300px; }
+        .anime-info.d-flex { flex-direction: column; gap: 20px; }
+        .info-img { max-width: 50%; margin: 0 auto; }
     }
 
-    .anime-trailer {
-        height: 300px;
+    @media (max-width: 768px) {
+        .anime-trailer { height: 200px; }
+        .info-img { max-width: 100%; }
+        .episode-btn { padding: 10px 15px; font-size: 0.9rem; }
     }
-
-    .anime-info.d-flex {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .info-img {
-        max-width: 50%;
-        margin: 0 auto;
-    }
-}
-
-/* Mobile / Phone (<768px) */
-@media (max-width: 768px) {
-    .anime-trailer {
-        height: 200px;
-    }
-
-    .info-img {
-        max-width: 100%;
-    }
-
-    .episode-btn {
-        padding: 10px 15px;
-        font-size: 0.9rem;
-    }
-}
-
-    
   </style>
 </head>
-
 <body>
+
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg">
+  <nav class="navbar navbar-expand-lg custom-navbar">
     <div class="container-fluid">
-       <a  href="#" class="logo  text-decoration-none"><i class='bx bxs-movie'></i>Movies</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
-        </ul>
-      </div>
+       <a href="#" class="logo text-decoration-none"><i class='bx bxs-movie'></i>Movies</a>
+       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+         <span class="navbar-toggler-icon"></span>
+       </button>
+       <div class="collapse navbar-collapse" id="navbarNav">
+         <ul class="navbar-nav ms-auto">
+           <li class="nav-item"><a class="nav-link active-link" href="./index.html">Home</a></li>
+         </ul>
+       </div>
     </div>
   </nav>
 
@@ -283,7 +259,7 @@
       <!-- Video -->
       <div class="video-left">
         <div class="anime-trailer">
-          <iframe src="" allowfullscreen></iframe>
+          <iframe src="./video/VENOM - Official Trailer (HD).mp4" allowfullscreen></iframe>
         </div>
       </div>
 
@@ -291,14 +267,13 @@
       <div class="b ep-right rounded-0 justify-content-center">
         <h3>Episodes</h3>
         <div class="episode" id="episodeList">
-          <button class="episode-btn">1</button>
+              <button class="episode-btn active-ep">1</button>
         </div>
       </div>
     </div>
 
     <!-- Info -->
     <div class="anime-info mt-4 d-flex rounded-0">
-      <!-- Text Info -->
       <div class="info-text">
         <h2>Venom</h2>
         <div class="d-flex gap-2 mb-3 mt-3">
@@ -312,8 +287,6 @@
         <p><i class="bi bi-people-fill"></i> <strong>Main Cast:</strong> Tom Hardy, Michelle Williams, Riz Ahmed</p>
         <p><i class="bi bi-clock-fill"></i> <strong>Runtime:</strong> 1h 52min</p>
       </div>
-
-      <!-- Poster Image -->
       <div class="info-img">
         <img src="img/m1.jpg" alt="Venom Poster">
       </div>
@@ -323,14 +296,15 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script>
+    // Favorite toggle
     const favBtn = document.getElementById('favBtn');
     const favIcon = document.getElementById('favIcon');
-
     favBtn.addEventListener('click', () => {
       favIcon.classList.toggle('bi-heart');
       favIcon.classList.toggle('bi-heart-fill');
     });
 
+    // Share
     const shareBtn = document.getElementById('shareBtn');
     shareBtn.addEventListener('click', async () => {
       if (navigator.share) {
@@ -347,31 +321,27 @@
         alert('Sharing not supported on this browser');
       }
     });
-  </script>
 
-  <script>
-  const episodeList = document.getElementById('episodeList');
-  const trailerIframe = document.querySelector('.anime-trailer iframe');
+    // Episode switch
+    const episodeList = document.getElementById('episodeList');
+    const trailerIframe = document.querySelector('.anime-trailer iframe');
+    const episodes = {
+      1: './video/VENOM - Official Trailer (HD).mp4',
+      2: './video/VENOM - Scene 2.mp4',
+      3: './video/VENOM - Scene 3.mp4'
+    };
 
-  // Map episodes to video URLs
-  const episodes = {
-    1: './video/VENOM - Official Trailer (HD).mp4',
-    2: './video/VENOM - Scene 2.mp4',
-    3: './video/VENOM - Scene 3.mp4'
-    // បន្ថែម episode ផ្សេងៗនៅទីនេះ
-  };
+    episodeList.addEventListener('click', (e) => {
+      if (e.target.classList.contains('episode-btn')) {
+        // Remove active
+        document.querySelectorAll('.episode-btn').forEach(btn => btn.classList.remove('active-ep'));
+        e.target.classList.add('active-ep');
 
-  // Add click event for episode buttons
-  episodeList.addEventListener('click', (e) => {
-    if (e.target.classList.contains('episode-btn')) {
-      const epNumber = e.target.textContent.trim();
-      const videoSrc = episodes[epNumber];
-      if (videoSrc) {
-        trailerIframe.src = videoSrc;
+        const epNumber = e.target.textContent.trim();
+        if (episodes[epNumber]) trailerIframe.src = episodes[epNumber];
       }
-    }
-  });
-</script>
+    });
+  </script>
 
 </body>
 </html>

@@ -47,28 +47,120 @@
     }
 }
 
+
+/* ================================
+   PERFECT TABLET NAVBAR (768px - 1024px)
+   ================================ */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    header {
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #111;
+        gap: 10px;
+    }
+
+    /* Logo */
+    .logo {
+        font-size: 1.3rem;
+        white-space: nowrap;
+    }
+
+    /* Hide hamburger */
+    #menu-icon {
+        display: none !important;
+    }
+
+    /* Navbar Layout */
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.3rem;
+    }
+
+    .navbar li a {
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    /* --- FIXED SEARCH (smaller + no breaking) --- */
+    .search-container {
+        width: 150px !important;   /* smaller for tablets */
+        height: 32px !important;
+        display: flex;
+        align-items: center;
+        background: #222;
+        border-radius: 6px;
+        border: 1px solid #444;
+        overflow: hidden;
+        flex-shrink: 0;   /* do not shrink */
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 6px 8px;
+        font-size: 0.85rem;
+    }
+
+    /* --- PROFILE PICTURE --- */
+    #user-menu {
+        margin-left: auto;  /* push profile to the right */
+    }
+
+    #nav-profile-pic {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        border: 2px solid #e50914;
+        object-fit: cover;
+    }
+}
+
+
+
 </style>
 <body>
-    <!-- Navbar-->
-    <header>
-        <a href="#" class="logo">
-            <i class='bx bxs-movie'></i>Movies
-        </a>
-        <div class="bx bx-menu" id="menu-icon"></div>
+   <!-- Navbar -->
+<header class="header">
+    <a href="#" class="logo">
+        <i class='bx bxs-movie'></i> Movies
+    </a>
 
-         <!-- Menu-->
-        <ul class="navbar">
-            <li><a href="#home" class="home-active">Home</a></li>
-            <li><a href="#movies">Movies</a></li>
-            <li><a href="#coming">Coming</a></li>
-            <li><a href="#newsletter">Newsletter</a></li>
-        </ul>
+    <div class="bx bx-menu" id="menu-icon"></div>
+
+    <!-- Menu -->
+   <ul class="navbar">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#movies">Movies</a></li>
+    <li><a href="#coming">Coming Soon</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+
+    <li>
         <div class="search-container">
             <input id="search-product" type="search" class="search-input" placeholder="Search..." />
-            
         </div>
-        <a href="signin.html" class="btn"  style="border-radius: 50px;">Sign In</a>
-    </header>
+    </li>
+
+    <!-- When NOT logged in -->
+    <li id="auth-buttons">
+        <a href="signin.html" class="btn">Sign In</a>
+    </li>
+
+    <!-- When logged in -->
+    <li id="user-menu" style="display:none;">
+       <img id="nav-profile-pic" src="" alt="Profile"
+    style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid #e50914; cursor:pointer;"
+    onclick="window.location.href='profile.html'">
+
+        <!-- <button id="logout-btn" class="btn" style="margin-left:10px; background:#b20710;">Logout</button> -->
+    </li>
+</ul>
+
+</header>
+
     <!-- Home-->
     <section class="Home swiper" id="home">
         <div class="swiper-wrapper">
@@ -76,12 +168,7 @@
                 <img src="img/home1.jpg" alt="">
                 <div class="home-text">
                     <span>Marvel Universel</span>
-                    <h1>Venom: Let There <br>Be Carnage</h1>
-                    <a href="#" class="btn">Book now</a>
-                    <a href="#" class="play">
-                        <i class='bx bx-play'></i>
-                    </a>
-                      
+                    <h1>Venom: Let There <br>Be Carnage</h1>                  
                 </div>
             </div>
     <!--Box 1-->
@@ -90,11 +177,6 @@
                 <div class="home-text">
                     <span>Marvel Universel</span>
                     <h1>Avengers: <br>Infinity war</h1>
-                    <a href="#" class="btn">Book now</a>
-                    <a href="#" class="play">
-                        <i class='bx bx-play'></i>
-
-                    </a>
                       
                 </div>
             </div>
@@ -103,13 +185,7 @@
                 <img src="img/home3.jpg" alt="">
                 <div class="home-text">
                     <span>Marvel Universel</span>
-                    <h1>Spider-man <br>Far from Home</h1>
-                    <a href="#" class="btn">Book now</a>
-                    <a href="#" class="play">
-                        <i class='bx bx-play'></i>
-
-                    </a>
-                          
+                    <h1>Spider-man <br>Far from Home</h1>       
                 </div>
             </div>
           </div>
@@ -120,6 +196,7 @@
     <!-- Movies -->
    <section class="movies" id="movies">
        <h2 class="heading">Opening This Week</h2>
+       <button id="see-more-btn" class="btn" style="margin: 20px auto; display:block;">See More</button>
         <!-- Movies Container-->
     <div class="movies-container">
         <!-- Box 1-->
@@ -294,6 +371,7 @@
             <div class="swiper-slide box">
                 <div class="box-img">
                     <img src="img/coming10.jpg" alt="">
+                   
                 </div>
                 <h3>Guardians of the Galaxy</h3>
                 <span>120 min | Thriller</span>
@@ -310,7 +388,6 @@
         <input type="submit" value="Subscribe " class="btn">
     </form>
 </section>
-
 <!-- Footer-->
 <section class="footer">
     <a href="#" class="logo">
@@ -342,36 +419,101 @@
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-// Check login status
 window.addEventListener("load", () => {
     const loggedIn = localStorage.getItem("loggedIn");
-    const userEmail = localStorage.getItem("userEmail");
 
     const signInBtn = document.getElementById("signin-btn");
-    const logo = document.querySelector("header .logo");
 
-    if(loggedIn === "true" && userEmail){
-        signInBtn.textContent = "Logout";
-        signInBtn.style.backgroundColor = "#444";
-        signInBtn.href = "#"; 
-        signInBtn.onclick = () => {
-            localStorage.removeItem("isLogin");
-            localStorage.removeItem("loggedIn");
-            localStorage.removeItem("userEmail");
-            window.location.href = "signin.html";
-        };
-        logo.innerHTML = `<i class='bx bxs-movie'></i> Welcome, ${userEmail}`;
-    }
-    else{
+    // If NOT logged in → go to signin.html
+    if (loggedIn !== "true") {
         window.location.href = "signin.html";
+        return;
     }
+
+    // If logged in → change button to logout
+    signInBtn.textContent = "Logout";
+    signInBtn.href = "#";
+    signInBtn.onclick = () => {
+        localStorage.removeItem("loggedIn");
+        localStorage.removeItem("userEmail");
+        window.location.href = "signin.html";
+    };
 });
 </script>
 
+<script>
+// Load login state
+let loggedIn = localStorage.getItem("loggedIn");
+let userEmail = localStorage.getItem("userEmail");
+let USERS = JSON.parse(localStorage.getItem("users")) || [];
 
+// Navbar elements
+const authButtons = document.getElementById("auth-buttons");
+const userMenu = document.getElementById("user-menu");
+const navPic = document.getElementById("nav-profile-pic");
+const navEmail = document.getElementById("nav-user-email");
+const logoutBtn = document.getElementById("logout-btn");
 
-   
-    
+// If logged in
+if (loggedIn === "true" && userEmail) {
+    let user = USERS.find(u => u.email === userEmail);
+
+    authButtons.style.display = "none";
+    userMenu.style.display = "flex";
+    navPic.src = user.profilePic || "https://via.placeholder.com/40";
+
+} else {
+    authButtons.style.display = "flex";
+    userMenu.style.display = "none";
+}
+
+// Logout
+logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem("loggedIn");
+    localStorage.removeItem("userEmail");
+    window.location.reload();
+});
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const movieBoxes = document.querySelectorAll(".movies-container .box");
+    const seeMoreBtn = document.getElementById("see-more-btn");
+
+    const INITIAL_SHOW = 6;
+    const TOTAL_MOVIES = movieBoxes.length;
+    let showAll = false;
+
+    // Initialize: hide boxes beyond INITIAL_SHOW
+    movieBoxes.forEach((box, index) => {
+        if(index >= INITIAL_SHOW) box.classList.add('hidden');
+    });
+
+    if (TOTAL_MOVIES <= INITIAL_SHOW) {
+        seeMoreBtn.style.display = "none";
+    }
+
+    seeMoreBtn.addEventListener("click", () => {
+        if (!showAll) {
+            // Show all boxes with animation
+            movieBoxes.forEach(box => box.classList.remove('hidden'));
+            seeMoreBtn.textContent = "See Less";
+            showAll = true;
+        } else {
+            // Hide boxes beyond INITIAL_SHOW
+            movieBoxes.forEach((box, index) => {
+                if(index >= INITIAL_SHOW) box.classList.add('hidden');
+            });
+            seeMoreBtn.textContent = "See More";
+            showAll = false;
+            document.getElementById("movies").scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
+</script>
+
+ 
 </body>
 
-</html>
+</html>​​  

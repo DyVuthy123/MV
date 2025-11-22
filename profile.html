@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - Movies</title>
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://i.pinimg.com/1200x/19/8b/2f/198b2f01e73b905772279616eccc7c65.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    height: 100%;
+}
+
+.profile-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.85);
+    padding: 40px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.profile-container h1 { 
+    margin-bottom: 20px; 
+    font-size: 26px; 
+    color: #e50914; 
+}
+
+.profile-picture-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e50914;
+}
+
+.profile-info {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.profile-info p { 
+    margin: 10px 0; 
+    font-size: 16px; 
+}
+
+.profile-info strong { 
+    color: #e50914; 
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    color: white;
+    transition: background 0.2s;
+}
+
+.btn-primary { 
+    background: #e50914; 
+}
+
+.btn-primary:hover { 
+    background: #b20710; 
+}
+
+.btn-secondary { 
+    background: #333; 
+}
+
+.btn-secondary:hover { 
+    background: #555; 
+}
+
+.note {
+    font-size: 12px;
+    color: #ccc;
+    margin-top: 5px;
+    font-style: italic;
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="profile-container">
+    <h1>User Profile</h1>
+
+    <!-- Profile Picture (read-only) -->
+    <div class="profile-picture-container">
+        <img id="profilePic" class="profile-pic" src="" alt="Profile Picture">
+    </div>
+    <p class="note">Profile picture can be changed during sign-in</p>
+
+    <div class="profile-info">
+        <p>Email: <strong id="user-email"></strong></p>
+        <p>Member since: <strong id="member-since"></strong></p>
+        <p>Status: <strong style="color: lightgreen;">Active</strong></p>
+    </div>
+
+    <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
+    <button id="logoutBtn" class="btn btn-primary">Logout</button>
+</div>
+
+<script>
+// Load profile from localStorage
+window.addEventListener("load", () => {
+    const loggedIn = localStorage.getItem("loggedIn");
+    const email = localStorage.getItem("userEmail");
+    const memberSince = localStorage.getItem("memberSince") || "N/A";
+
+    if(!loggedIn || !email){
+        window.location.href = "signin.html";
+        return;
+    }
+
+    // Get profile picture from users data
+    const USERS = JSON.parse(localStorage.getItem("users")) || [];
+    const user = USERS.find(u => u.email === email);
+    
+    let profilePic = "";
+    if (user && user.profilePic) {
+        profilePic = user.profilePic;
+    } else {
+        // Default profile picture if none is set
+        profilePic = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23333'/%3E%3Cpath d='M50 30c-11.05 0-20 8.95-20 20s8.95 20 20 20 20-8.95 20-20-8.95-20-20-20zm0 36c-8.82 0-16-7.18-16-16s7.18-16 16-16 16 7.18 16 16-7.18 16-16 16z' fill='%23666'/%3E%3Ccircle cx='50' cy='40' r='10' fill='%23666'/%3E%3Cpath d='M63.66 66.66c-5.46-5.46-14.86-5.46-20.32 0-1.17 1.17-1.17 3.07 0 4.24s3.07 1.17 4.24 0c3.66-3.66 9.98-3.66 13.64 0 1.17 1.17 3.07 1.17 4.24 0s1.17-3.07 0-4.24z' fill='%23666'/%3E%3C/svg%3E";
+    }
+
+    document.getElementById("user-email").textContent = email;
+    document.getElementById("member-since").textContent = memberSince;
+    document.getElementById("profilePic").src = profilePic;
+
+    // Logout
+    document.getElementById("logoutBtn").onclick = () => {
+        localStorage.removeItem("loggedIn");
+        localStorage.removeItem("userEmail");
+        window.location.href = "signin.html";
+    };
+});
+
+function goHome() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

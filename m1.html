@@ -20,60 +20,61 @@
 
     /* =================== Navbar =================== */
     .custom-navbar {
-        background: rgba(255, 255, 255, 0.15);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255,255,255,0.2);
-        padding: 10px 20px;
-    }
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding: 0.5rem 1rem;
+}
 
-    .logo {
-        font-size: 1.6rem;
-        font-weight: 700;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
-    .logo .bx {
-        font-size: 26px;
-        color: red;
-    }
+.logo .bx {
+    font-size: 26px;
+    color: red;
+}
 
-    .nav-link {
-        font-weight: 600;
-        color: #eaeaea !important;
-        padding: 10px 16px !important;
-        position: relative;
-        transition: 0.4s;
-    }
+.nav-link {
+    font-weight: 600;
+    color: #eaeaea !important;
+    padding: 6px 12px !important;
+    position: relative;
+    transition: 0.4s;
+}
 
-    .nav-link::after {
-        content: '';
-        width: 0;
-        height: 2px;
-        background: red;
-        position: absolute;
-        left: 0;
-        bottom: 2px;
-        transition: 0.4s;
-    }
+.nav-link::after {
+    content: '';
+    width: 0;
+    height: 2px;
+    background: red;
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    transition: 0.4s;
+}
 
-    .nav-link:hover::after,
-    .nav-link.active-link::after {
-        width: 100%;
-    }
+.nav-link:hover::after,
+.nav-link.active-link::after {
+    width: 100%;
+}
 
-    .nav-link:hover {
-        color: #ff3b3b !important;
-    }
+.nav-link:hover {
+    color: #ff3b3b !important;
+}
 
-    .navbar-toggler {
-        border: none;
-    }
-    .navbar-toggler-icon {
-        filter: brightness(0) invert(1);
-    }
+.navbar-toggler {
+    border: none;
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
 
     /* =================== Trailer =================== */
     .anime-trailer {
@@ -221,6 +222,33 @@
         max-width: 250px;
     }
 
+
+    .custom-navbar {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding: 0.5rem 1rem; /* compact padding */
+}
+
+.logo {
+    font-size: 1.4rem; /* តិចជាងមុន */
+    font-weight: 700;
+}
+
+.nav-link {
+    padding: 6px 12px !important; /* តិចជាងមុន */
+    font-size: 0.95rem;
+}
+
+.navbar-toggler {
+    border: none;
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+
     /* Responsive */
     @media (max-width: 1024px) {
         .video-left, .ep-right { width: 100%; }
@@ -239,19 +267,26 @@
 <body>
 
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg custom-navbar">
-    <div class="container-fluid">
-       <a href="#" class="logo text-decoration-none"><i class='bx bxs-movie'></i>Movies</a>
-       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-         <span class="navbar-toggler-icon"></span>
-       </button>
-       <div class="collapse navbar-collapse" id="navbarNav">
-         <ul class="navbar-nav ms-auto">
-           <li class="nav-item"><a class="nav-link active-link" href="./index.html">Home</a></li>
-         </ul>
-       </div>
-    </div>
-  </nav>
+
+<nav class="navbar navbar-expand-lg custom-navbar py-2">
+  <div class="container-fluid">
+     <a href="#" class="logo text-decoration-none d-flex align-items-center gap-2">
+        <i class='bx bxs-movie'></i>
+        <span>Movies</span>
+     </a>
+     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+       <span class="navbar-toggler-icon"></span>
+     </button>
+     <div class="collapse navbar-collapse" id="navbarNav">
+       <ul class="navbar-nav ms-auto align-items-center">
+         <li class="nav-item"><a class="nav-link active-link" href="./index.html">Home</a></li>
+         <li class="nav-item"><a class="nav-link" href="./m2.html">Movies</a></li>
+       </ul>
+     </div>
+  </div>
+</nav>
+
+
 
   <!-- Trailer + Episodes -->
   <div class="container mt-4">

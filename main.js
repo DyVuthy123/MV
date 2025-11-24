@@ -54,41 +54,7 @@ var swiper = new Swiper(".Home", {
     },
   });
 
-//search 
-const cart = [
-  { name: 'Venom' },
-  { name: 'Dunkirk' },
-  { name: 'Batman Vs Superman' },
-  { name: 'John Wick' },
-  { name: 'Aquaman' },
-  { name: 'Black Panther' },
-  { name: 'Thor' },
-  { name: 'Bumblebee' },
-  { name: 'Mortal Engines' },
-  { name: 'UnderWorld Blood Wars' },
-];
 
-// Search functionality
-document.getElementById("search-product").addEventListener("input", (event) => {
-  const searchItem = event.target.value.toLowerCase();
-  const finds = cart.filter(pro => pro.name.toLowerCase().includes(searchItem));
-
-  const showProductContainer = document.getElementById("show-product");
-  if (finds.length > 0) {
-      showProductContainer.innerHTML = finds.map(pro => `
-          <div class="box">
-              <h3>${pro.name}</h3>
-          </div>
-      `).join('');
-  } else {
-      showProductContainer.innerHTML = `
-          <div class="text-center p-3">
-              <h5 class="text-danger">Search not found</h5>
-              <p class="text-muted">Please try another keyword...</p>
-          </div>
-      `;
-  }
-});
 
 
 // ====== SEARCH SYSTEM ======

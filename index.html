@@ -11,41 +11,77 @@
     
 </head>
 <style>
-/* Responsive */
-/* Movie boxes */
-.movies-container, .coming-container {
+/* Movies Section */
+.movies {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: none; /* optional, match your theme */
+    color: #fff;
+    
+}
+
+.movies-container {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
-    justify-content: center;
+    justify-content: center; /* center boxes */
+    width: 100%;
+    margin: 0 auto;
 }
- 
+
 .box {
-    flex: 0 0 15%; /* 5 boxes per row on desktop */
+    margin-top: 20px;
+    flex: 0 0 18%; /* 5 boxes per row approximately */
+    max-width: 18%;
     box-sizing: border-box;
     text-align: center;
+    transition: transform 0.3s;
 }
 
 .box-img img {
     width: 100%;
     height: auto;
-    display: block;
+    /* display: block; */
     border-radius: 8px;
+}
+
+/* Movie title & info */
+.box h3 {
+    margin: 10px 0 5px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.box span {
+    font-size: 0.85rem;
+    color: #aaa;
 }
 
 /* Tablet */
 @media (max-width: 1024px) {
     .box {
-        flex: 0 0 30%; /* 3 boxes per row */
+        flex: 0 0 28%;
+        max-width: 28%;
     }
 }
 
 /* Mobile */
 @media (max-width: 768px) {
     .box {
-        flex: 0 0 45%; /* 2 box per row */
+        flex: 0 0 45%;
+        max-width: 45%;
     }
 }
+
+/* Extra small mobile */
+@media (max-width: 480px) {
+    .box {
+        flex: 0 0 45%;
+        max-width: 90%;
+    }
+}
+
 
 
 /* ================================
@@ -118,6 +154,69 @@
         object-fit: cover;
     }
 }
+/* ================================
+   PHONE NAVBAR FIX (max-width: 768px)
+   ================================ */
+@media (max-width: 768px) {
+
+    header {
+        /* background: #fefefe;           ពណ៌ខ្មៅ */
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;            /* Fix ជាប់លើ */
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+        background-color: none;
+    }
+
+    /* Menu icon បង្ហាញ */
+    #menu-icon {
+        font-size: 30px;
+        color: #f60b0b;
+        display: block;
+        cursor: pointer;
+    }
+
+    /* Navbar dropdown */
+    .navbar {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: rgb(232, 229, 229);
+        flex-direction: column;
+        gap: 1rem;
+        padding: 20px 0;
+        display: none;   /* លាក់ដំបូង */
+    }
+
+    .navbar.active {
+        display: flex;   /* បង្ហាញពេលចុច */
+    }
+
+    .navbar a {
+        color: #000000;
+        font-size: 1rem;
+        text-align: center;
+        padding: 10px 0;
+        width: 100%;
+    }
+
+    /* Search bar inside dropdown */
+    .search-container {
+        width: 90% !important;
+        margin: auto;
+    }
+
+    /* User profile */
+    #nav-profile-pic {
+        margin: auto;
+    }
+}
 
 
 
@@ -154,7 +253,6 @@
        <img id="nav-profile-pic" src="" alt="Profile"
     style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid #e50914; cursor:pointer;"
     onclick="window.location.href='profile.html'">
-
         <!-- <button id="logout-btn" class="btn" style="margin-left:10px; background:#b20710;">Logout</button> -->
     </li>
 </ul>
@@ -196,9 +294,8 @@
     <!-- Movies -->
    <section class="movies" id="movies">
        <h2 class="heading">Opening This Week</h2>
-       <button id="see-more-btn" class="btn" style="margin: 20px auto; display:block;">See More</button>
         <!-- Movies Container-->
-    <div class="movies-container">
+    <div class="movies-container ​">
         <!-- Box 1-->
     <div class="box">
         <div class="box-img">
@@ -281,7 +378,92 @@
         <h3>UnderWorld Blood Wars </h3>
        <span>120 min | Action </span>
     </div>
+            <!-- Box 11-->
+    <div class="box">
+        <div class="box-img">
+            <a href="m2.html">
+                <img src="img/Joker.jpg" alt="">
+            </a> 
+        </div>
+            <h3>Joker</h3>
+            <span>120 min | Action </span>        
+    </div>
+        <!-- Box 12-->
+    <div class="box">
+        <div class="box-img">
+            <img src="img/A Star is Born.jpg" alt="">
+        </div>
+        <h3>A Star is Born</h3>
+        <span>120 min | Adventure </span>
+    </div>
+        <!-- Box 13-->
+    <div class="box">
+        <div class="box-img">
+            <img src="img/Green Book.jpg" alt="">
+        </div>
+        <h3>Green Book</h3>
+       <span>120 min | Thriller </span>
+    </div>
+     <!-- Box 14-->
+    <div class="box">
+        <div class="box-img">
+            <img src="img/The Favourite.jpg" alt="">
+        </div>
+        <h3>The Favourite</h3>
+       <span>120 min | Adventure </span>
+    </div>
+    <!-- Box 15-->
+    <div class="box">
+        <div class="box-img">
+            <img src="img/Roma.jpg" alt="">
+        </div>
+        <h3>Roma </h3>
+       <span>120 min | Action </span>
+    </div>
+        <!-- Box 16-->
+    <div class="box">
+        <div class="box-img">
+            <img src="img/Single.jpg" alt="">
+        </div>
+        <h3>Single</h3>
+       <span>120 min | Thriller </span>
+    </div>
+        <!-- Box 17-->
+    <div class="box">
+        <div class="box-img">
+            <img src="img/Weapons.jpg" alt="">
+        </div>
+        <h3>Weapons</h3>
+       <span>120 min | Adventure </span>
+    </div>
+        <!-- Box 18-->
+    <div class="box">
+        <div class="box-img">
+            <img src="img/X.jpg" alt="">
+        </div>
+        <h3>X</h3>
+       <span>120 min | Thriller </span>
+    </div>
+        <!-- Box 19-->
+    <div class="box">
+        <div class="box-img">
+            <img src="img/Inception.jpg" alt="">
+        </div>
+        <h3>Inception</h3>
+       <span>120 min | Action </span>
+    </div>
+        <!-- Box 10-->
+    <div class="box">
+        <div class="box-img">
+            <img src="img/Gazer.jpg" alt="">
+        </div>
+        <h3>Gazer    </h3>
+       <span>120 min | Action </span>
+    </div>
 </div>
+
+       <button id="see-more-btn" class="btn" style="margin: 20px auto; display:block;">See More</button>
+
 </section>
    <!-- Coming -->
 <section class="coming" id="coming">
@@ -289,8 +471,6 @@
     <div id="show-product" class="row g-4">
 
     </div>
-
-
     <!-- Coming Container-->
     <div class="coming-container swiper">
         <!-- Swiper Wrapper -->
@@ -414,6 +594,17 @@
 
      <!-- Link To custom Js -->
     <script src="main.js"></script>
+    
+    
+    <script>
+        const menuIcon = document.getElementById("menu-icon");
+        const navbar = document.querySelector(".navbar");
+
+        menuIcon.onclick = () => {
+        navbar.classList.toggle("active");
+};
+</script>
+
 
     
 <!-- Scripts -->
@@ -442,76 +633,96 @@ window.addEventListener("load", () => {
 </script>
 
 <script>
-// Load login state
-let loggedIn = localStorage.getItem("loggedIn");
-let userEmail = localStorage.getItem("userEmail");
-let USERS = JSON.parse(localStorage.getItem("users")) || [];
+// -----------------------------
+// 1. Load login state from localStorage
+// -----------------------------
+let loggedIn = localStorage.getItem("loggedIn");   // ទាញយក loggedIn (true/false)
+let userEmail = localStorage.getItem("userEmail"); // ទាញ Email របស់ User ដែល Login
+let USERS = JSON.parse(localStorage.getItem("users")) || []; // List user ក្នុង localStorage
 
-// Navbar elements
-const authButtons = document.getElementById("auth-buttons");
-const userMenu = document.getElementById("user-menu");
-const navPic = document.getElementById("nav-profile-pic");
-const navEmail = document.getElementById("nav-user-email");
-const logoutBtn = document.getElementById("logout-btn");
+// -----------------------------
+// 2. Get elements from navbar
+// -----------------------------
+const authButtons = document.getElementById("auth-buttons");  // Login | Register buttons
+const userMenu = document.getElementById("user-menu");        // User dropdown menu
+const navPic = document.getElementById("nav-profile-pic");    // Profile picture in navbar
+const navEmail = document.getElementById("nav-user-email");   // Email in navbar
+const logoutBtn = document.getElementById("logout-btn");      // Logout button
 
-// If logged in
+// -----------------------------
+// 3. Check if user is logged in
+// -----------------------------
 if (loggedIn === "true" && userEmail) {
+
+    // រក user តាម email
     let user = USERS.find(u => u.email === userEmail);
 
+    // បិទ Login/Register
     authButtons.style.display = "none";
+
+    // បើក menu របស់ user
     userMenu.style.display = "flex";
+
+    // បង្ហាញ profile picture
     navPic.src = user.profilePic || "https://via.placeholder.com/40";
 
 } else {
+
+    // មិនទាន់ login → បង្ហាញ Login | Register
     authButtons.style.display = "flex";
+
+    // លាក់ user menu
     userMenu.style.display = "none";
 }
 
-// Logout
+// -----------------------------
+// 4. Logout function
+// -----------------------------
 logoutBtn.addEventListener("click", () => {
+
+    // លុបទិន្នន័យ login
     localStorage.removeItem("loggedIn");
     localStorage.removeItem("userEmail");
+
+    // Reload page to update navbar
     window.location.reload();
 });
-
 </script>
 
+<!-- show item -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const movieBoxes = document.querySelectorAll(".movies-container .box");
     const seeMoreBtn = document.getElementById("see-more-btn");
 
-    const INITIAL_SHOW = 6;
-    const TOTAL_MOVIES = movieBoxes.length;
-    let showAll = false;
+    const INITIAL_SHOW = 10;   // ចំនួនដំបូង
+    const LOAD_MORE = 10;      // បង្ហាញបន្ថែមម្តង 5 item
 
-    // Initialize: hide boxes beyond INITIAL_SHOW
+    let currentShow = INITIAL_SHOW;
+
+    // Hide all after initial
     movieBoxes.forEach((box, index) => {
-        if(index >= INITIAL_SHOW) box.classList.add('hidden');
+        if (index >= INITIAL_SHOW) box.classList.add("hidden");
     });
 
-    if (TOTAL_MOVIES <= INITIAL_SHOW) {
-        seeMoreBtn.style.display = "none";
-    }
-
     seeMoreBtn.addEventListener("click", () => {
-        if (!showAll) {
-            // Show all boxes with animation
-            movieBoxes.forEach(box => box.classList.remove('hidden'));
-            seeMoreBtn.textContent = "See Less";
-            showAll = true;
-        } else {
-            // Hide boxes beyond INITIAL_SHOW
-            movieBoxes.forEach((box, index) => {
-                if(index >= INITIAL_SHOW) box.classList.add('hidden');
-            });
-            seeMoreBtn.textContent = "See More";
-            showAll = false;
-            document.getElementById("movies").scrollIntoView({ behavior: 'smooth' });
+        // បង្ហាញបន្ថែម
+        for (let i = currentShow; i < currentShow + LOAD_MORE; i++) {
+            if (movieBoxes[i]) {
+                movieBoxes[i].classList.remove("hidden");
+            }
+        }
+
+        currentShow += LOAD_MORE;
+
+        // បើបង្ហាញអស់ហើយ → Hide button
+        if (currentShow >= movieBoxes.length) {
+            seeMoreBtn.style.display = "none";
         }
     });
 });
 </script>
+
 
  
 </body>
